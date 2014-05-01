@@ -8,6 +8,11 @@
 ### For Windows
 It's complicated! See FK's [excellent writeup](https://docs.google.com/document/d/1vW1XAdqC4r8RP6Vfb3F3cOulVuRIDBElGZx94JlIe4c/pub).
 ### For Linux
+Requirements:
+* Python 2
+* Clang
+* EGL/GL or GLX/GL
+
     ./configure --cc=clang --enable-opengl --disable-vnc --disable-user --enable-kvm --disable-xen --with-coroutine=sigaltstack --target-list=xbox-softmmu --enable-debug --python=/usr/bin/python2
     make
 
@@ -26,14 +31,14 @@ Here are some hashes. Check them to avoid common problems:
 
     MD5 (mcpx_1.0.bin) = d49c52a4102f6df7bcf8d0617ac475ed
     MD5 (3944_1M.bin) = e8b39b98cf775496c1c76e4f7756e6ed
-    MD5 (3944_256k.bin) = 542c62cb976a4993c8c5027dff9638ce ?
+    MD5 (3944_256k.bin) = 542c62cb976a4993c8c5027dff9638ce _What is this?_
+
+The mcpx_1.0.bin which can be found on xbins is broken. It has a preceeding byte 0x7F which has to be removed (So the file starts with 0x33 0xC0 ..). Additionally one byte 0xEE has to be added to the very end of the file (So the file ends with .. 0x02 0xEE).
 
 Create an Xbox hard-disk image:
 * Create an xboxhdm cd-rom with the dashboard files
 * Create a blank hard-disk file: ```qemu-img create -f qcow2 xbox_harddisk.qcow2 8G```
 * Run xboxhdm with qemu or something: ```i386-softmmu/qemu-system-i386 -hda xbox_harddisk.qcow2 -cdrom linux.iso```
-
-The mcpx_1.0.bin which can be found on xbins is broken. It has a preceeding byte 0x7F which has to be removed (So the file starts with 0x33 0xC0 ..). Additionally one byte 0xEE has to be added to the very end of the file (So the file ends with .. 0x02 0xEE).
 
 ## Running with KVM
 xbox-softmmu/qemu-system-xbox -cpu pentium3 -machine xbox,bootrom=mcpx_1.0.bin,accel=kvm,kernel_irqchip=off -m 64 -drive file=xbox_harddisk.qcow2,index=0,media=disk,locked=on -drive index=1,media=cdrom -bios 3944_1M.bin -usb -device usb-xbox-gamepad
