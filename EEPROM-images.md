@@ -1,4 +1,4 @@
-This dumps 2 eeprom images for testing. You should probably dump your own one though.
+This dumps 2 eeprom images for testing. You should probably dump your own xbox eeprom though.
 
 # dump_eeprom.c
     #include <stdint.h>
