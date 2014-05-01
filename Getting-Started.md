@@ -35,7 +35,7 @@ Here are some hashes. Check them to avoid common problems:
     MD5 (3944_1M.bin) = e8b39b98cf775496c1c76e4f7756e6ed
     MD5 (3944_256k.bin) = 542c62cb976a4993c8c5027dff9638ce _What is this?_
 
-The mcpx_1.0.bin which can be found on xbins is broken. It has a preceeding byte 0x7F which has to be removed (So the file starts with 0x33 0xC0 ..). Additionally one byte 0xEE has to be added to the very end of the file (So the file ends with .. 0x02 0xEE).
+The more commonly found mcpx_1.0.bin with MD5 196a5f59a13382c185636e691d6c323d appears to be broken. It has a preceeding byte 0x7F which has to be removed (So the file starts with 0x33 0xC0 ..). Additionally one byte 0xEE has to be added to the very end of the file (So the file ends with .. 0x02 0xEE).
 
 Create an Xbox hard-disk image:
 * Create an xboxhdm cd-rom with the dashboard files
