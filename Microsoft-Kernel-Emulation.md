@@ -5,8 +5,8 @@ Basicly execution flow is:
 
 MCPX -> 2BL -> XBOXKRNL.EXE
 
-MCPX contains secret key to decrypt 2BL (key_2bl)
-2BL contains secret key to decrypt and run XBOXKRNL.EXE (key_xboxkrnl)
+* MCPX contains secret key to decrypt 2BL (key_2bl)
+* 2BL contains secret key to decrypt and run XBOXKRNL.EXE (key_xboxkrnl)
 
 # Problem: Dumping the actual MCPX
 
