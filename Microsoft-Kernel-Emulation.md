@@ -18,47 +18,46 @@ So if xbox owners want to use xqemu they should first create a private dump of t
 
 Here is what the HLE has to do:
 
-- MCPX stuff (bootrom-mcpx-hle.c)
-  - Switch to 32 bit mode and use GDT from MCPX rom
-  - Run X-code [0xFF000080]
-  - Setup MTRR with EXIT OP1
+* MCPX stuff (bootrom-mcpx-hle.c)
+  * Switch to 32 bit mode and use GDT from MCPX rom
+  * Run X-code [0xFF000080]
+  * Setup MTRR with EXIT OP1
   IF RC4 Key given THEN
-    - Extract 2bl from flash if an RC4 key is given
+    * Extract 2bl from flash if an RC4 key is given
   ELSE
-    - Go to 2bl HLE
+    * Go to 2bl HLE
   ENDIF
-- 2BL stuff (Original 2BL also does memtest) [bootrom-2bl-hle.c]
-  - Disable MCPX rom
-  - Stop SMC timeout
-  - Setup RAM slew [where do we get the table from?]
-  - Setup LDT bus
-  - Setup USB
+* 2BL stuff (Original 2BL also does memtest) [bootrom-2bl-hle.c]
+  * Disable MCPX rom
+  * Stop SMC timeout
+  * Setup RAM slew [where do we get the table from?]
+  * Setup LDT bus
+  * Setup USB
   IF RC4 Key given THEN
-    - Decrypt kernel from flash
-    - Extract kernel
+    * Decrypt kernel from flash
+    * Extract kernel
   ELSE
-    - Load kernel to 0x80010000
-  - Data section of kernel should be loaded from flash (0-0x200-0x6000) to wherever the datapointer points.. then again to kernel
-- Start kernel:
+    * Load kernel to 0x80010000
+  * Data section of kernel should be loaded from flash (0-0x200-0x6000) to wherever the datapointer points.. then again to kernel
+* Start kernel:
   keys (EEPROM+CERT) = from keys.bin
   bldrargs = qemu option, 64 byte char array (zero terminated?)
   OptionalHeader.AddressOfEntryPoint(bldrargs,keys)
-  - Arguments can be anywhere because they will be copied from kernel..
+  * Arguments can be anywhere because they will be copied from kernel..
 
 QEMU Command line (Starting from least accurate to most accurate emulation):
 
 Kernel from xboxkrnl.exe image:
-	-bootrom:kernel=xboxkrnl.exe:keys=keys.bin:argument="/SHADOW"
-
+        -bootrom:kernel=xboxkrnl.exe:keys=keys.bin:argument="/SHADOW"
 
 Same as above but different way to pass arguments:
-	-bootrom:kernel=xboxkrnl.exe:key_eeprom=00112233445566770011223344556677:key_cert=00112233445566770011223344556677:argument="/SHADOW"
+        -bootrom:kernel=xboxkrnl.exe:key_eeprom=00112233445566770011223344556677:key_cert=00112233445566770011223344556677:argument="/SHADOW"
 
 2bl HLE, kernel from flash image:
-	-bootrom:key_xboxkrnl=00112233445566770011223344556677:argument="/SHADOW"
+        -bootrom:key_xboxkrnl=00112233445566770011223344556677:argument="/SHADOW"
 
 MCPX HLE, 2bl from flash image:
-	-bootrom:key_2bl=00112233445566770011223344556677
+        -bootrom:key_2bl=00112233445566770011223344556677
 
 MCPX from MCPX image:
-	-bootrom=mcpx.bin
+        -bootrom=mcpx.bin
