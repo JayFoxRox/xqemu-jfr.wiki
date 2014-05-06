@@ -22,21 +22,20 @@ Here is what the HLE has to do:
   * Switch to 32 bit mode and use GDT from MCPX rom
   * Run X-code [0xFF000080]
   * Setup MTRR with EXIT OP1
-  IF RC4 Key given THEN
+  * IF RC4 Key given THEN
     * Extract 2bl from flash if an RC4 key is given
-  ELSE
+  * ELSE
     * Go to 2bl HLE
-  ENDIF
 * 2BL stuff (Original 2BL also does memtest) [bootrom-2bl-hle.c]
   * Disable MCPX rom
   * Stop SMC timeout
   * Setup RAM slew [where do we get the table from?]
   * Setup LDT bus
   * Setup USB
-  IF RC4 Key given THEN
+  * IF RC4 Key given THEN
     * Decrypt kernel from flash
     * Extract kernel
-  ELSE
+  * ELSE
     * Load kernel to 0x80010000
   * Data section of kernel should be loaded from flash (0-0x200-0x6000) to wherever the datapointer points.. then again to kernel
 * Start kernel:
