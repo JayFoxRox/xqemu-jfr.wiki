@@ -40,12 +40,14 @@ Here is what the HLE has to do:
     * Load kernel to 0x80010000
   * Data section of kernel should be loaded from flash (0-0x200-0x6000) to wherever the datapointer points.. then again to kernel
 * Start kernel:
-  keys (EEPROM+CERT) = from keys.bin
-  bldrargs = qemu option, 64 byte char array (zero terminated?)
-  OptionalHeader.AddressOfEntryPoint(bldrargs,keys)
-  * Arguments can be anywhere because they will be copied from kernel..
+  * OptionalHeader.AddressOfEntryPoint(bldrargs,keys)
+    * Arguments can be anywhere because they will be copied from kernel..
+    * keys (EEPROM+CERT) = from keys.bin
+    * bldrargs = qemu option, 64 byte char array (zero terminated?)
 
-QEMU Command line (Starting from least accurate to most accurate emulation):
+## (Proposed) QEMU Command line
+
+(Sorted from least accurate to most accurate emulation):
 
 Kernel from xboxkrnl.exe image:
 ```
