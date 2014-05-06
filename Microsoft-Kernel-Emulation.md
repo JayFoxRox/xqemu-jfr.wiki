@@ -47,8 +47,8 @@ Here is what the HLE has to do:
 
 QEMU Command line (Starting from least accurate to most accurate emulation):
 
--bootrom:kernel=xboxkrnl.exe:keys=keys.bin:argument="/SHADOW" # kernel from xboxkrnl.exe
--bootrom:kernel=xboxkrnl.exe:key_eeprom=00112233445566770011223344556677:key_cert=00112233445566770011223344556677:argument="/SHADOW" # same as above but different way to pass arguments
--bootrom:key_xboxkrnl=00112233445566770011223344556677:argument="/SHADOW" # 2bl HLE, kernel from flash
--bootrom:key_2bl=00112233445566770011223344556677 # MCPX HLE, 2bl from flash
--bootrom=mcpx.bin # MCPX
+`-bootrom:kernel=xboxkrnl.exe:keys=keys.bin:argument="/SHADOW" # kernel from xboxkrnl.exe image`
+`-bootrom:kernel=xboxkrnl.exe:key_eeprom=00112233445566770011223344556677:key_cert=00112233445566770011223344556677:argument="/SHADOW" # same as above but different way to pass arguments`
+`-bootrom:key_xboxkrnl=00112233445566770011223344556677:argument="/SHADOW" # 2bl HLE, kernel from flash image`
+`-bootrom:key_2bl=00112233445566770011223344556677 # MCPX HLE, 2bl from flash image`
+`-bootrom=mcpx.bin # MCPX from MCPX image`
