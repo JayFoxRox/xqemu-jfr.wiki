@@ -37,7 +37,7 @@ Here is what the HLE has to do:
     * Extract kernel
   * ELSE
     * Load kernel to 0x80010000
-  * Data section of kernel should be loaded from flash (0-0x200-0x6000) to wherever the datapointer points.. then again to kernel
+    * Data section of kernel should be loaded from flash (0-0x200-0x6000) to wherever the datapointer points.. then again to kernel
 * Start kernel:
   * OptionalHeader.AddressOfEntryPoint(bldrargs,keys)
     * Arguments can be anywhere because they will be copied from kernel..
