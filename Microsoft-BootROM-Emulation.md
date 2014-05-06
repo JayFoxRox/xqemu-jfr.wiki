@@ -14,6 +14,58 @@ Dumping the actual MCPX in software is still not possible.
 The 2BL is only in memory before the xboxkrnl.exe has been initialized. So homebrew is not able to dump it as it's encrypted with a key only to be found in the MCPX and (sometimes?) the 2BL itself.
 So if xbox owners want to use xqemu they should first create a private dump of their xbox code and use our custom HLE.
 
+## More MCPX documentation
+
+> The X3 has a 512-byte x86 boot ROM that overlays FFFFFE00-FFFFFFFF in x86 space. It contains the secret boot code used as the seed of trust for the Xbox boot sequence.
+
+> The X2 doesn't have that boot ROM. As a result, X2 systems boot directly from the flash's high 512 bytes.
+
+> I don't know of any other differences. After all, debug kernels work fine on a retail Xbox once you get past the MCPX ROM protection. Retail systems can even be upgraded to 128 MB.
+
+> I don't know the difference between "MCP X2" and "MCPX X2". Maybe "MCPX X2" actually has a 512-byte boot ROM for debug kits? 
+
+(http://www.assemblergames.com/forums/showthread.php?41069-What-is-the-diference-between-the-MCPX-chips-BIG-Images-!&p=608854&viewfull=1#post608854)
+
+Versions:
+
+* Rumored
+  * MCP X2 = External ROM [Speculation: MCP should be the PC component but only an X0 should be a PC MCPX?]
+  * MCP X-MODE 2 = External ROM [Speculation: X-MODE# and X# should also be the same]
+* Confirmed
+  * MCPX X2 = External ROM
+    * Proof: Photos on assemblergames
+  * MCPX X3 = Internal ROM
+    * Proof: Photos on assemblergames
+
+Therefore:
+
+* X2 uses the interpreter from flash
+* X3 uses the internal interpreter (different commandset)
+
+So if Microsoft wanted it they could also have an X2, Revision C3. Even though they mostly produced retails at that point this still could have happened.
+
+* Revisions (Reported by 0:1:0:0x08)
+  * B1 = Some debug kits?
+    * X-Code "read" above `if (address>0xFF000000) { read(address); }` [Only this specific revision?]
+  * B2 = Retail 1.0?
+    * Normal X-Code "read" behaviour: `read(address & 0x00FFFFFF)`
+  * C3 = Retail 1.1?
+    * Includes TEA?
+    * MCPX IO base register moved to 0:1:0:0x84, used to be bus 0:1:0:0x10 in all other revisions
+
+X-Code version also reported by NV2A init vector (Always 0xFF000000) ?
+* +0x00
+  * [31:1] Pointer to NV2A Init vector[31:1]
+  * [0] 1=Boot from XBus; 0=Boot from LPC
+* +0x01
+  * [31:1] Pointer to NV2A Init vector[31:1]
+  * [0] Unused? Always zero?
+
+NV2A init vector (Normally 0xFF000008)
+* +0x00
+   * [31:0] Always 0x2B16D065 (Little endian) - Magic!?!
+
+
 # Solution: MCPX / 2BL HLE
 
 Here is what the HLE has to do:
