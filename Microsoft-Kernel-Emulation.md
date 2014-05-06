@@ -46,7 +46,10 @@ Here is what the HLE has to do:
 
 ## (Proposed) QEMU Command line
 
-Additional option for -machine: "mcpx_revision" so the HLE knows which X-Code interpreter to use. This will also be requested by some original X-Codes.
+Additional option for -machine:
+
+* "mcpx_revision=" this will also be requested by some original X-Codes.
+* "xmode=" so the HLE knows which X-Code interpreter to use
 
 (Sorted from least accurate to most accurate emulation):
 
