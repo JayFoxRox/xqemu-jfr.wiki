@@ -46,11 +46,13 @@ Here is what the HLE has to do:
 
 ## (Proposed) QEMU Command line
 
+Additional option for -machine: "mcpx_revision" so the HLE knows which X-Code interpreter to use. This will also be requested by some original X-Codes.
+
 (Sorted from least accurate to most accurate emulation):
 
-Kernel from xboxkrnl.exe image:
+MCPX HLE -> 2BL HLE -> Kernel from xboxkrnl.exe image:
 ```
--bootrom:kernel=xboxkrnl.exe:keys=keys.bin:argument="/SHADOW"
+-bootrom:revision=C03:kernel=xboxkrnl.exe:keys=keys.bin:argument="/SHADOW"
 ```
 
 Same as above but different way to pass arguments:
@@ -58,12 +60,12 @@ Same as above but different way to pass arguments:
 -bootrom:kernel=xboxkrnl.exe:key_eeprom=00112233445566770011223344556677:key_cert=00112233445566770011223344556677:argument="/SHADOW"
 ```
 
-2bl HLE, kernel from flash image:
+MCPX HLE -> partial 2BL HLE -> kernel from flash image:
 ```
 -bootrom:key_xboxkrnl=00112233445566770011223344556677:argument="/SHADOW"
 ```
 
-MCPX HLE, 2bl from flash image:
+partial MCPX HLE -> 2BL from flash image:
 ```
 -bootrom:key_2bl=00112233445566770011223344556677
 ```
