@@ -58,6 +58,9 @@ So if Microsoft wanted it they could also have an X2, Revision C3. Even though t
     * http://www.assemblergames.com/forums/showthread.php?50106-Type-3-Pictures
   * D3 = Retail 1.6?
     * http://pictures2.xbox-scene.com/versions/v1.6/lpc.jpg
+  * D5 = ?
+    * Fox: 'One of my xboxes ("Ex-Julian") returns this in software'
+
 
 X-Code version also reported by NV2A init vector (Always 0xFF000000) ?
 * +0x00
