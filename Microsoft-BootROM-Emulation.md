@@ -107,11 +107,12 @@ Here is what the HLE has to do:
 
 ## (Proposed) QEMU Command line
 
-File = Original image Loaded from file (Most accurate)
-Flash = Original image loaded from flash
-HLE = Recreation of original in code (Least accurate)
+* File = Original image Loaded from file (Most accurate)
+* Flash = Original image loaded from flash
+* HLE = Recreation of original in code (Least accurate)
 
 Generally speaking, the less you have to specify the better ;)
+Ideally you'd want to give control to the "Flash" or MCPX ROM "File" as soon as possible.
 
 From most accurate to least accurate:
 
@@ -132,7 +133,9 @@ From most accurate to least accurate:
   * no: Attempt to load kernel directly
 
 1. `kernel`: Kernel image to load
-  * yes: Kernel from file, **done: MCPX=HLE, 2BL=HLE, Kernel=File, Boot**
+  * yes: Kernel from file, kernel data from flash **done: MCPX=HLE, 2BL=HLE, Kernel=File+Flash, Boot**
   * no: Nothing to boot from **done: Error**
 
 You should also set `mcpx_revision` so the MCPX behaves properly (Regardless of `mcpx_xmode` or wether you HLE the MCPX).
+All of the options above require `-bios` (not part of `machine`) to specify the flash image.
+If you use the `kernel` or any of the HLE options make sure that your `-bios` is compatible/dumped from the same Xbox.
