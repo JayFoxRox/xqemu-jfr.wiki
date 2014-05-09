@@ -107,34 +107,32 @@ Here is what the HLE has to do:
 
 ## (Proposed) QEMU Command line
 
-Additional option for -machine:
+File = Original image Loaded from file (Most accurate)
+Flash = Original image loaded from flash
+HLE = Recreation of original in code (Least accurate)
 
-* "mcpx_revision=" this will also be requested by some original X-Codes.
-* "xmode=" so the HLE knows which X-Code interpreter to use
+Generally speaking, the less you have to specify the better ;)
 
-(Sorted from least accurate to most accurate emulation):
+From most accurate to least accurate:
 
-MCPX HLE -> 2BL HLE -> Kernel from xboxkrnl.exe image:
-```
--bootrom:revision=C03:kernel=xboxkrnl.exe:keys=keys.bin:argument="/SHADOW"
-```
+1. `mcpx_xmode`: MCPX XMode to select bootrom
+  * =2: No MCPX ROM, start from flash, **done: Boot**
+  * =3: Load or emulate MCPX ROM
 
-Same as above but different way to pass arguments:
-```
--bootrom:kernel=xboxkrnl.exe:key_eeprom=00112233445566770011223344556677:key_cert=00112233445566770011223344556677:argument="/SHADOW"
-```
+1. `mcpx_rom`: File to load as MCPX ROM
+  * yes: MCPX from ROM image, **done: MPCX=File, Boot**
+  * no: MCPX HLE 
 
-MCPX HLE -> partial 2BL HLE -> kernel from flash image:
-```
--bootrom:key_xboxkrnl=00112233445566770011223344556677:argument="/SHADOW"
-```
+1. `bootloader_key`: Key to decrypt real bootloader from flash
+  * yes: 2BL from flash, **done: MCPX=HLE, 2BL=Flash, Boot**
+  * no: 2BL HLE
 
-partial MCPX HLE -> 2BL from flash image:
-```
--bootrom:key_2bl=00112233445566770011223344556677
-```
+1. `kernel_key`: Key to decrypt real kernel from flash
+  * yes: Kernel from flash, **done: MCPX=HLE, 2BL=HLE, Kernel=Flash, Boot**
+  * no: Attempt to load kernel directly
 
-MCPX from MCPX image:
-```
--bootrom=mcpx.bin
-```
+1. `kernel`: Kernel image to load
+  * yes: Kernel from file, **done: MCPX=HLE, 2BL=HLE, Kernel=File, Boot**
+  * no: Nothing to boot from **done: Error**
+
+You should also set `mcpx_revision` so the MCPX behaves properly (Regardless of `mcpx_xmode` or wether you HLE the MCPX).
