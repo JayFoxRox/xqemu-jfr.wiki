@@ -1,4 +1,36 @@
-    -linux opengl context; fix windows
+# Areas of interest in this fork (JayFoxRox/xqemu)
+
+* Easy to emulate?
+  * Rollercoaster Tycoon
+  * Smashing Drive
+  * Revolt
+  * XDK Samples
+* Xbox exclusives (and games I personally enjoy)
+  * THPS2X
+  * Halo 1
+  * Amped series
+  * Mashed
+  * Crazy Taxi 3
+  * Counter-Strike
+  * Xbox Startup animation and dashboard
+  * Conker Live and Reloaded
+  * Kung Fu Chaos
+* Chihiro and Mediaboard
+* System Management Controller
+* Bootloader emulation
+
+
+
+
+## Things *not* being worked on:
+  * Audio
+  * Networking
+  * Homebrew
+  * Linux
+
+# Generic xqemu TODOs
+
+    -bootloader emulation
 
     -get graphics working!
       -fix vertex shader un-screenspace transform...
