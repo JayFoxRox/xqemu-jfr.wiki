@@ -12,6 +12,7 @@
 * Easy to emulate?
   * Rollercoaster Tycoon
   * Smashing Drive
+  * Ultimate Pro Pinball
   * Revolt
   * XDK Samples
 * Xbox exclusives (and games I personally enjoy)
