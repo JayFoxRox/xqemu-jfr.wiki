@@ -1,3 +1,12 @@
+# Current work (now)
+
+* Bootloader emulation
+* Renderstates and texture coord generation
+
+# Planned work (soon)
+
+* Virtual FATX filesystem
+
 # Areas of interest in this fork (JayFoxRox/xqemu)
 
 * Easy to emulate?
@@ -60,7 +69,6 @@
 
     -current random bugs!
       -bootup animation multisampling tries to draw from a swizzled framebuffer?
-      -always kicked to dashboard since cmos stuff is broken?
       -nv2a context switching race condition
 
     -fix xpad
