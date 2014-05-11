@@ -79,3 +79,5 @@
     -load/write eeprom from file
 
     -get rid of annoying nv2a proxy struct shit
+
+    -why is XID broken in 3944_1M.bin not working on linux x230?
