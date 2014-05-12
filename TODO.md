@@ -44,6 +44,10 @@
 # Generic xqemu TODOs
 
     -bootloader emulation
+      -more error checking / improve accuracy
+      -unused features which we don't emulate, but still want to do for accuracy
+        - (Contact prototype and debug kit owners?)
+      -debug prints like MS bootloader does..
 
     -get graphics working!
       -fix vertex shader un-screenspace transform...
