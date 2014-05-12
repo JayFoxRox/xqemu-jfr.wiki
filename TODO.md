@@ -1,11 +1,14 @@
 # Current work (now)
 
 * Bootloader emulation
-* Renderstates and texture coord generation
+* Vertex caching
+* Removal of KelvinState / use of registers
+* Stencil func
 
 # Planned work (soon)
 
 * Virtual FATX filesystem
+* Renderstates and texture coord generation
 
 # Areas of interest in this fork (JayFoxRox/xqemu)
 
