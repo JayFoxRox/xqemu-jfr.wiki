@@ -48,6 +48,7 @@
       -unused features which we don't emulate, but still want to do for accuracy
         - (Contact prototype and debug kit owners?)
       -debug prints like MS bootloader does..
+      -HLE should somehow support the pointers/callbacks for BFM support and the re-encryption option
 
     -get graphics working!
       -fix vertex shader un-screenspace transform...
