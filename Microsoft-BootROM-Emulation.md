@@ -3,10 +3,14 @@
 Read about it here: http://hackspot.net/XboxBlog/?p=1
 Basicly execution flow is:
 
-MCPX -> 2BL -> XBOXKRNL.EXE
+* MCPX -> (Preloader -> Bootloader) -> XBOXKRNL.EXE
+* I consider the Preloader to be part of the Bootloader which has been deemed 2BL by the community
 
-* MCPX contains secret key to decrypt 2BL (key_2bl)
-* 2BL contains secret key to decrypt and run XBOXKRNL.EXE (key_xboxkrnl)
+
+* MCPX contains secret key to decrypt 2BL (xbox_preloader_key)
+* Preloader decrypts the 2BL and hashes it (xbox_bootloader_key)
+* 2BL contains secret key to decrypt and run XBOXKRNL.EXE (xbox_kernel_key)
+  * 2BL also passes some keys to XBOXKRNL.EXE (xbox_kernel_keys)
 
 # Problem: Dumping the actual MCPX
 
