@@ -134,6 +134,7 @@ From most accurate to least accurate:
 1. `xbox_bootloader_key`: Key to decrypt real bootloader from flash
   * yes: 2BL from flash, **done: MCPX=HLE, 2BL=Flash, Boot**
   * no: 2BL HLE
+    * Optional `xbox_bootloader_128mb` to use bootloader for 128MB xbox
 
 1. `xbox_kernel_key`: Key to decrypt real kernel from flash
   * yes: Kernel from flash, **done: MCPX=HLE, 2BL=HLE, Kernel=Flash, Boot**
@@ -143,7 +144,7 @@ From most accurate to least accurate:
   * yes: Kernel from file, kernel keys from file, kernel argument from command line, kernel data from flash **done: MCPX=HLE, 2BL=HLE, Kernel=File+Flash, Boot**
   * no: Nothing to boot from **done: Error**
 
-You should also set `mcpx_revision` so the MCPX behaves properly (Regardless of `mcpx_xmode` or wether you HLE the MCPX).
+* You should also set `mcpx_revision` so the MCPX behaves properly (Regardless of `mcpx_xmode` or wether you HLE the MCPX). The bootloader also queries the MCPX revision
 All of the options above require `-bios` (not part of `machine`) to specify the flash image.
-If you use the `xbox_kernel` or any of the HLE options make sure that your `-bios` is compatible/dumped from the same Xbox.
-Also make sure you don't confuse `xbox_kernel_keys` (32 byte keyfile to pass to the kernel) and `xbox_kernel_key` (16 byte keyfile to decrypt kernel image from flash).
+* If you use the `xbox_kernel` or any of the HLE options make sure that your `-bios` is compatible/dumped from the same Xbox.
+* Also make sure you don't confuse `xbox_kernel_keys` (32 byte keyfile to pass to the kernel) and `xbox_kernel_key` (16 byte keyfile to decrypt kernel image from flash).
