@@ -60,6 +60,7 @@ So if Microsoft wanted it they could also have an X2, Revision C3. Even though t
   * D1 = Retail 1.3-1.4? Chihiro (type 3)?
     * http://pictures2.xbox-scene.com/versions/v1.1/lpc1.jpg
     * http://www.assemblergames.com/forums/showthread.php?50106-Type-3-Pictures
+    * USB ASRC enabled in bootloader for this rev. and up
   * D3 = Retail 1.6?
     * http://pictures2.xbox-scene.com/versions/v1.6/lpc.jpg
   * D4 = Retail something..
