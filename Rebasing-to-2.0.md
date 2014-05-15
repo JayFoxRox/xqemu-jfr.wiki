@@ -7,35 +7,36 @@
 * Changes for 1.7.0:
   * http://blog.alex.org.uk/2013/08/24/changes-to-qemus-timer-system/ (Script works fine)
   * PCI IRQ Wrapper
-    * qemu_irq_raise(d->dev.irq[0]); -> pci_irq_assert(&d->dev);
-    * qemu_irq_lower(d->dev.irq[0]); -> pci_irq_deassert(&d->dev);
+    * `qemu_irq_raise(d->dev.irq[0]);` -> `pci_irq_assert(&d->dev);`
+    * `qemu_irq_lower(d->dev.irq[0]);` -> `pci_irq_deassert(&d->dev);`
     * Remove qemu_irq from state, still allocate for non PCI objects
   * https://github.com/qemu/qemu/commit/6e931878c1bde26ff594f284a6857e0d786674bc (and other commits around it)
-    * le32_to_cpupu(x); -> ldl_le_p(x);
-    * cpu_to_le32wu(x); -> stl_le_p(x);
-  * DEFAULT_MACHINE_OPTIONS -> PC_DEFAULT_MACHINE_OPTIONS
+    * `le32_to_cpupu(x);` -> `ldl_le_p(x);`
+    * `cpu_to_le32wu(x);` -> `stl_le_p(x);`
+  * `DEFAULT_MACHINE_OPTIONS` -> `PC_DEFAULT_MACHINE_OPTIONS`
     * but we should probably have our own or use PC_COMMON_MACHINE_OPTIONS which is also only boot_order like it used to be
 
 * Changes for 2.0.0:
-  * i2c_bus -> I2CBus
+  * `i2c_bus` -> `I2CBus`
   * Physical Memory access requires address space?
-    * ldl_le_phys(x); -> ldl_le_phys(&address_space_memory, x);
-    * stl_le_phys(x); -> stl_le_phys(&address_space_memory, x);
-    * cpu_physical_memory_write_rom(x); -> cpu_physical_memory_write_rom(&address_space_memory, x);
-    * cpu_physical_memory_write() and cpu_physical_memory_read() *not* modified
-    * including hw/pci/pci.h works fine for address_space_memory but we probably should do something else
-  * memory_region_set_client_dirty() was removed and we should either rewrite our code OR just set all bits and not care about performance loss
-  * qemu_thread_create(x,y,z); -> qemu_thread_create(x,"thread-name",y,z);
-  * graphic_console_init(x,y,z); -> graphic_console_init(x,0,y,z);
+    * `ldl_le_phys(x);` -> `ldl_le_phys(&address_space_memory, x);`
+    * `stl_le_phys(x);` -> `stl_le_phys(&address_space_memory, x);`
+    * `cpu_physical_memory_write_rom(x);` -> `cpu_physical_memory_write_rom(&address_space_memory, x);`
+    * `cpu_physical_memory_write()` and `cpu_physical_memory_read()` *not* modified
+    * including hw/pci/pci.h works fine for `address_space_memory` but we probably should do something else
+  * `memory_region_set_client_dirty()` was removed and we should either rewrite our code OR just set all bits and not care about performance loss
+  * `qemu_thread_create(x,y,z);` -> `qemu_thread_create(x,"thread-name",y,z);`
+  * `graphic_console_init(x,y,z);` -> `graphic_console_init(x,0,y,z);`
   * `dc->no_user     = 1;` -> `dc->cannot_instantiate_with_device_add_yet = true; /* FIXME explain why */`
     * Best to add a reason the line above, check commit or grep to find out how
   * `k->no_hotplug   = 1;` -> `dc->hotpluggable = false;`
-  * index_from_keycode() was removed, no solution yet! xid broken
+  * `index_from_keycode()` was removed, no solution yet! xid broken
   * `InterfaceRequestVendor` -> `VendorInterfaceRequest`
   * memory.c no longer seems to set dirty bits in aliases?
 
 Unknown when:
-  * DeviceState Pointers should be named "dev" and not "d"
+  * DeviceState Pointers should be named `dev` and not `d`
+  * Replace `init` with `realize`
 
 * Changes for the future:
   * Prepare for this: http://lists.gnu.org/archive/html/qemu-devel/2014-05/msg02358.html
