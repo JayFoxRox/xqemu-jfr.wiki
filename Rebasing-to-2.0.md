@@ -34,5 +34,8 @@
   * `InterfaceRequestVendor` -> `VendorInterfaceRequest`
   * memory.c no longer seems to set dirty bits in aliases?
 
+Unknown when:
+  * DeviceState Pointers should be named "dev" and not "d"
+
 * Changes for the future:
   * Prepare for this: http://lists.gnu.org/archive/html/qemu-devel/2014-05/msg02358.html
