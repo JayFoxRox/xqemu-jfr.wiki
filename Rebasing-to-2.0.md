@@ -14,7 +14,7 @@
     * `le32_to_cpupu(x);` -> `ldl_le_p(x);`
     * `cpu_to_le32wu(x);` -> `stl_le_p(x);`
   * `DEFAULT_MACHINE_OPTIONS` -> `PC_DEFAULT_MACHINE_OPTIONS`
-    * but we should probably have our own or use PC_COMMON_MACHINE_OPTIONS which is also only boot_order like it used to be
+    * but we should probably have our own (XBOX_DEFAULT_MACHINE_OPTIONS) or use `PC_COMMON_MACHINE_OPTIONS` which is also only boot_order like it used to be
 
 * Changes for 2.0.0:
   * `i2c_bus` -> `I2CBus`
