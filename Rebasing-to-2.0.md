@@ -32,6 +32,7 @@
   * `k->no_hotplug   = 1;` -> `dc->hotpluggable = false;`
   * index_from_keycode() was removed, no solution yet! xid broken
   * `InterfaceRequestVendor` -> `VendorInterfaceRequest`
+  * memory.c no longer seems to set dirty bits in aliases?
 
 * Changes for the future:
   * Prepare for this: http://lists.gnu.org/archive/html/qemu-devel/2014-05/msg02358.html
