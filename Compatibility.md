@@ -1,3 +1,9 @@
+# Generic
+
+* Missing Audio
+* Missing Network
+* Missing a lot of additional hardware
+
 # Bios
 
 * most Graphics are broken
@@ -17,4 +23,4 @@
   * Also accepts input in main menu (which is black and white :P) but hangs frequently
 
 ## Smashing Drive
-* Colors are wrong
+* Works fine, no known problems?
