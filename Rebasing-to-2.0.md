@@ -1,3 +1,21 @@
+* Changes from stock qemu which are outside of hw/xbox:
+  * vl.c: Added xqemu command line options [should be moved to xbox.c during development?]
+  * ac97.c / ac97_int.h: Comments
+  * ac97.c / ac97_int.h: add SO_* wherever, PI_*,PO_* and MC_* are found in a group (SO_INDEX = 7)
+  * ac97.c / ac97_int.h: bm_regs therefore has LAST_INDEX elements
+  * ac97.c / ac97_int.h: Also split the init into seperate function
+  * ac97.c / ac97_int.h: Moved the linkstate typedef to header for mcpx_aci
+  * ac97.c / ac97_int.h: iops variables must be public so the static attribute was removed
+  * blockdev.c: `QTAILQ_INSERT_TAIL(&drives, dinfo, next);` -> `drive_append()` [so Chihiro drive can be added on the fly]
+  * blockdev.c: "locked" option added
+  * smbus_eeprom.c: Split init function so the address can be set freely [should be fixed upstream, already done in private gist / being tested]
+  * configure: replace GLX by OpenGL in various flavours
+  * configure: Add xbox target
+  * configure: Fix an original qemu bug where KVM is only compiled by target name, not target arch
+  * Somewere else?!
+    * security stuff for hdd added
+    * Probably more I'm forgetting..
+
 * Based on 1.6.0 espes:
   * configure needs OpenGL and Xbox sections, also fix the KVM check by looking for the arch (JayFoxRox first commits)
   * AC97 requires SPIDF regs
@@ -34,7 +52,9 @@
   * `k->no_hotplug   = 1;` -> `dc->hotpluggable = false;`
   * `index_from_keycode()` was removed, no solution yet! xid broken
   * `InterfaceRequestVendor` -> `VendorInterfaceRequest`
-  * memory.c no longer seems to set dirty bits in aliases?
+  * memory.c no longer seems to set dirty bits in aliases? Is that a problem?
+  * XID is broken because `index_from_keycode` was removed. We should simply use input-legacy and switch to keyboard scancodes.
+    * TODO: kidnap some QEMU devs, hold them hostage for a while and force them that all input systems generate *at least* `Q_KEY_CODE_...` events instead of some arbitrary platform crap..
 
 Unknown when:
   * DeviceState Pointers should be named `dev` and not `d`
