@@ -56,7 +56,7 @@
   * XID is broken because `index_from_keycode` was removed. We should simply use input-legacy and switch to keyboard scancodes.
     * TODO: kidnap some QEMU devs, hold them hostage for a while and force them that all input systems generate *at least* `Q_KEY_CODE_...` events instead of some arbitrary platform crap..
 
-Unknown when:
+* Unknown when:
   * DeviceState Pointers should be named `dev` and not `d`
   * Replace `init` with `realize`
 
