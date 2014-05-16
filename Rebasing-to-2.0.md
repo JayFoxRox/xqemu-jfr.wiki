@@ -9,7 +9,8 @@
   * PCI IRQ Wrapper
     * `qemu_irq_raise(d->dev.irq[0]);` -> `pci_irq_assert(&d->dev);`
     * `qemu_irq_lower(d->dev.irq[0]);` -> `pci_irq_deassert(&d->dev);`
-    *  d->dev.config[PCI_INTERRUPT_PIN] = 0x01; must be set properly *!!!*
+    * `d->dev.config[PCI_INTERRUPT_PIN] = 0x01;` must be set properly *!!!*
+      * Part of te PBUS writes espes was ignoring without any warning.. ;P
     * Remove qemu_irq from state, still allocate for non PCI objects
   * https://github.com/qemu/qemu/commit/6e931878c1bde26ff594f284a6857e0d786674bc (and other commits around it)
     * `le32_to_cpupu(x);` -> `ldl_le_p(x);`
