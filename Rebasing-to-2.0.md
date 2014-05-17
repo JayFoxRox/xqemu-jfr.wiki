@@ -1,7 +1,7 @@
 * Changes from stock qemu which are outside of hw/xbox:
   * vl.c: Added xqemu command line options [should be moved to xbox.c during development?]
   * ac97.c / ac97_int.h: Comments
-  * ac97.c / ac97_int.h: add SO_* wherever, PI_*,PO_* and MC_* are found in a group (SO_INDEX = 7)
+  * ac97.c / ac97_int.h: add SO_\* wherever, PI_\*,PO_\* and MC_\* are found in a group (SO_INDEX = 7)
   * ac97.c / ac97_int.h: bm_regs therefore has LAST_INDEX elements
   * ac97.c / ac97_int.h: Also split the init into seperate function
   * ac97.c / ac97_int.h: Moved the linkstate typedef to header for mcpx_aci
@@ -15,7 +15,7 @@
   * hw/ide/core.c: security stuff (`cmd_security_unlock`) for hdd added
   * hw/display/vga.c: VGA Overlay stuff for PVIDEO
   * memory.c: Support for aliasses re-enabled after QEMU dropped that
-  * memory.c: DIRTY_MEMORY_NV2A_GPU*
+  * memory.c: DIRTY_MEMORY_NV2A_GPU\*
   * Somewere else?!
     * Probably more I'm forgetting..
 
