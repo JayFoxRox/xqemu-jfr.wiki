@@ -12,8 +12,9 @@
   * configure: replace GLX by OpenGL in various flavours
   * configure: Add xbox target
   * configure: Fix an original qemu bug where KVM is only compiled by target name, not target arch
+  * hw/ide/core.c: security stuff (`cmd_security_unlock`) for hdd added
+  * hw/display/vga.c: VGA Overlay stuff for PVIDEO
   * Somewere else?!
-    * security stuff for hdd added
     * Probably more I'm forgetting..
 
 * Based on 1.6.0 espes:
