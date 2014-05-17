@@ -15,7 +15,7 @@ Requirements:
 * Clang
 * EGL/GL or GLX/GL
 
->     ./configure --cc=clang --enable-opengl --disable-vnc --disable-user --enable-kvm --disable-xen --with-coroutine=sigaltstack --target-list=xbox-softmmu --enable-debug --python=/usr/bin/python2
+>     ./configure --cc=clang --enable-opengl --disable-vnc --disable-user --enable-kvm --disable-xen --with-coroutine=sigaltstack --target-list=xbox-softmmu --enable-debug --audio-drv-list=alsa --python=/usr/bin/python2
 >     make
 
 Make sure you make python point at your python2. Python 3 won't work.
