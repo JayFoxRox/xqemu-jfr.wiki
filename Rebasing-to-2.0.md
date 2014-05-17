@@ -14,6 +14,8 @@
   * configure: Fix an original qemu bug where KVM is only compiled by target name, not target arch
   * hw/ide/core.c: security stuff (`cmd_security_unlock`) for hdd added
   * hw/display/vga.c: VGA Overlay stuff for PVIDEO
+  * memory.c: Support for aliasses re-enabled after QEMU dropped that
+  * memory.c: DIRTY_MEMORY_NV2A_GPU*
   * Somewere else?!
     * Probably more I'm forgetting..
 
