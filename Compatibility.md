@@ -11,11 +11,26 @@
 * 3944_1M.bin
   * USB / XID not working
 
-* Complex_4627.bin
+* Complex_4627.bin (Hack)
   * Works?
 
-* Cromwell
+* Cromwell (Homebrew)
   * Works, but uses PIO mode on NV2A which we don't support yet, so crashes on boot
+
+# Dashboards
+
+* Microsoft Dashboards are considered to be part of the bios, see list above
+
+* Evox-3935 (XDK-Homebrew)
+  * Works, but slow and 3D effect is broken
+
+# Tools
+
+* DVD2XBox (?-Homebrew)
+  * Not working
+
+* Engimah Video Mode Switchdisc (?-Homebrew)
+  * Works
 
 # Games
 
@@ -31,3 +46,7 @@
 
 * Smashing Drive
   * Works fine, no known problems?
+
+* Super Mario War 1.8 (?-Homebrew)
+  * Seems to work fine if we hack around mipmapping
+  * Colors are wrong?
