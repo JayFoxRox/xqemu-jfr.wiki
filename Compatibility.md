@@ -27,11 +27,10 @@
 # Tools
 
 * DVD2XBox (?-Homebrew)
-  * Not working
+  * Not working, hangs on black screen with garbage at bottom (unsupported format maybe?)
 
 * Engimah Video Mode Switchdisc (?-Homebrew)
   * Works
-  * Graphical issue if we don't always forcefully reupload from the CPU, probably timing problems?
   * Even supports USB forwarding the Gamepad - xpad driver probably?
 
 # Games
@@ -48,7 +47,7 @@
 
 * Smashing Drive
   * Works fine, no known problems?
+  * Broken graphics on x200t and 19.05.2014 in v2.0.0 branch (?)
 
 * Super Mario War 1.8 (?-Homebrew)
   * Seems to work fine if we hack around mipmapping
-  * Colors are wrong?
