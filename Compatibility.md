@@ -31,6 +31,8 @@
 
 * Engimah Video Mode Switchdisc (?-Homebrew)
   * Works
+  * Graphical issue if we don't always forcefully reupload from the CPU, probably timing problems?
+  * Even supports USB forwarding the Gamepad - xpad driver probably?
 
 # Games
 
