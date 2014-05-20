@@ -36,7 +36,8 @@
 # Games
 
 * AMF Bowling 2004
-  * Shows splash screen and intro movies [very slow though]
+  * Shows splash screen and intro movies, also demo mode has shown at least once
+  * Regression since somewhere around 2b47531fa40353176c9cdf316ab4e28ea6300b05 or just extremly unstable?
 
 * Rollercoaster Tycoon
   * Works using hack once you are stuck on a black screen:
@@ -47,7 +48,10 @@
 
 * Smashing Drive
   * Works fine, no known problems?
-  * Broken graphics on x200t and 19.05.2014 in v2.0.0 branch (?)
+  * "Broken" graphics on x200t (seems to be hardware/driver issue, works fine with MESA software rendering)
+
+* Sonic Heroes *E3 Demo*
+  * Shows splash screen and loading screen, crashes then?
 
 * Super Mario War 1.8 (?-Homebrew)
   * Seems to work fine if we hack around mipmapping
