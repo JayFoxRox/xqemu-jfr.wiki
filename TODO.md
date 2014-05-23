@@ -1,12 +1,14 @@
 # Current work (now)
 
-* Bootloader emulation
-* Vertex caching
-* Removal of KelvinState / use of registers
-* Stencil func
+* Vertex Shaders
+* Getting Dolphin sample to work
+
 
 # Planned work (soon)
 
+* See "Planned NV2A Changes"
+* Bootloader emulation
+* Stencil func
 * Virtual FATX filesystem
 * Renderstates and texture coord generation
 
