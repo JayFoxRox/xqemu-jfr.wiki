@@ -1,3 +1,17 @@
+# Cleanup
+
+* Use conversion functions for vertex attributes and pixel formats using callbacks
+* Comments in the pixel shader generator
+* Remove model export from emulator or at least to a seperate file
+* Move transform feedback elsewhere?
+* Remove KelvinState
+  * Use PGRAPH registers instead of new variables
+* Move registers and methods to a new file
+  * Should be dumped from a game with debug symbols
+  * Get rid of the 0x0097#### crap and use 0x005c#### again..
+
+# Resource system / Caching
+
 Cached and dirty objects
 
 * Textures
@@ -27,11 +41,11 @@ To be decided:
     1. Create one Renderbuffer per format with the maxmimum size instead of hundreds of multiple size?
       * Would there be any performance differences?
 
-# Program flow
+## Program flow
 
-## Resource activation (WIP):
+### Resource activation (WIP)
 
-In nv2a_gpu_resource.h?
+#### nv2a_gpu_resource.h?
 
     typedef struct {
         ??? hashtable;
@@ -40,30 +54,30 @@ In nv2a_gpu_resource.h?
         bool(*activate)(PGRAPHState* pg, void* instance, void* opaque); // Activates resource, opaque from activate_resouce
         void(*destroy)(PGRAPHState* pg, void* instance); // Destroys a resource
         size_t instance_size; // Size we need for variables (such as GL object handles)
-    } NV2ACacheStateHandler;
+    } NV2AResourceHandler;
 
     typedef struct {
-        NV2ACacheStateHandler* handler;
+        NV2AResourceHandler* handler;
         uint8_t instance_data[];
-    } NV2ACacheState;
+    } NV2AResource;
 
     //NV2ATextureResource is of base type NV2A_UMAResource
     typedef struct {
        NV2A_UMAResource
     }
 
-    bool uma_resource_is_dirty(PGRAPHState* pg, NV2A_UMAResource* s) {
-        return memory_is_dirty(s->addr,s->size,DIRTY_MEMORY_NV2A_GPU_RESOURCES);
+    bool uma_resource_is_dirty(PGRAPHState* pg, NV2A_UMAResource* r) {
+        return memory_is_dirty(r->addr,r->size,DIRTY_MEMORY_NV2A_GPU_RESOURCES);
     }
 
-    bool vertex_shader_is_dirty(PGRAPHState* pg, NV2AVertexShaderResource* s) {
-        return kelvin->vertex_shader_dirty;
+    bool vertex_shader_is_dirty(PGRAPHState* pg, NV2AVertexShaderResource* r) {
+        return pg->vertex_shader_dirty;
     }
 
    void vertex_shader_reset_dirty() {
    }
 
-In nv2a_gpu_resource.c:
+#### nv2a_gpu_resource.c
 
     // This is KISS. Another strategy would be to dirty resources whenever the first resource sharing the same space is updated.
     void find_dirty_resources(void) {
@@ -81,13 +95,13 @@ In nv2a_gpu_resource.c:
         r->dirty = false;
     }
 
-In nv2a_gpu.c:
+#### nv2a_gpu.c:
 
     void set_gl_texture(PGRAPHState* pg, unsigned int slot) {
         NV2ATextureResource* r = activate_resource(pg, texture_cache_handler, &slot);
     }
 
-In renderer:
+##### renderer
    
     ...
 
@@ -120,7 +134,7 @@ In renderer:
     mark_clean(DIRTY_MEMORY_NV2A_GPU_RESOURCES);
     ...
 
-In puller:
+##### puller
 
     while(1) {
         ...
