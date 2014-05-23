@@ -89,36 +89,36 @@ In nv2a_gpu.c:
 
 In renderer:
    
-   ...
+    ...
 
-   find_dirty_resources();
-   set_gl_surfaces(pg);
-   set_gl_alpha_state(pg);
-   set_gl_depth_state(pg);
-   ...
-   GLint vs = set_gl_vertex_shader(pg);
-   pg->resources.vertex_shader_dirty = false;
-   GLint fs = set_gl_fragment_shader(pg);
-   set_gl_program(vs,fs);
-   for(i = 0; i < NV2A_GPU_TEXTURE_UNITS; i++) {
-       set_gl_texture(pg, i);
-   }
+    find_dirty_resources();
+    set_gl_surfaces(pg);
+    set_gl_alpha_state(pg);
+    set_gl_depth_state(pg);
+    ...
+    GLint vs = set_gl_vertex_shader(pg);
+    pg->resources.vertex_shader_dirty = false;
+    GLint fs = set_gl_fragment_shader(pg);
+    set_gl_program(vs,fs);
+    for(i = 0; i < NV2A_GPU_TEXTURE_UNITS; i++) {
+        set_gl_texture(pg, i);
+    } 
 
-   /* Do the actual draw call */
-   if (array) {
-       set_gl_attributes_array();
-       draw();
-   } else if (buffer) {
-       set_gl_attributes_buffer();
-       draw();
-   } else if (elements) {
-       set_gl_attributes_elements();
-       draw_indexed();
-   }
-
-   /* We just checked and updated all resources, we must be clean */
-   mark_clean(DIRTY_MEMORY_NV2A_GPU_RESOURCES);
-   ...
+    /* Do the actual draw call */
+    if (array) {
+        set_gl_attributes_array();
+        draw();
+    } else if (buffer) {
+        set_gl_attributes_buffer();
+        draw();
+    } else if (elements) {
+        set_gl_attributes_elements();
+        draw_indexed();
+    }
+    
+    /* We just checked and updated all resources, we must be clean */
+    mark_clean(DIRTY_MEMORY_NV2A_GPU_RESOURCES);
+    ...
 
 In puller:
 
