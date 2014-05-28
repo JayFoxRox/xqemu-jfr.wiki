@@ -1,20 +1,23 @@
 All of these are between NV097_SET_BEGIN_END with BEGIN(primitive type) and END
 
-### Inline Buffer
+### Inline Buffer / SetVertexData [GL style BEGIN / END xbox rendering]
 
+* Format set by setter functions? What if the format changes halfway through?
 * Set data using either NV097_SET_VERTEX4F, NV097_SET_NORMAL3F, ... or NV097_SET_VERTEX_DATA*
 * Next vertex selected using NV097_SET_VERTEX4F and probably [but not confirmed] NV097_SET_VERTEX* in general
 
-### Inline Array
+### Inline Array  / DrawPrimitiveUP / DrawIndexedPrimitiveUP
 
+* Not indexed, duplicate vertices will be reuploaded
+* NV097_INLINE_ARRAY
 * Uses attribute format from NV097_SET_VERTEX_DATA_ARRAY_FORMAT, also accepts stride = 0
 
-### Inline Elements
+### Inline Elements / DrawIndexedPrimitive
 
 * Uses attribute format from NV097_SET_VERTEX_DATA_ARRAY_FORMAT
 * Indexed, index uploads using NV097_ARRAY_ELEMENT16, NV097_ARRAY_ELEMENT32
 
-### Draw Arrays
+### Draw Arrays / DrawPrimitive
 
 * Uses vertex buffer from NV097_SET_VERTEX_DATA_ARRAY_OFFSET
 * Uses attribute format from NV097_SET_VERTEX_DATA_ARRAY_FORMAT
