@@ -39,9 +39,9 @@
 # Games
 
 * 4x4 Evo 2
-  * Shows logo
-  * Menu works but scaling problems at some point?
-  * Crashes after loading screen, pixel shader issue
+  * Shows logos and goes to menu
+  * Menu works but scaling problems at some point and missing 3D?
+  * Goes ingame but lot's of graphical issues, broken textures?
 
 * AMF Bowling 2004
   * Shows splash screen and intro movies, also demo mode has shown at least once
@@ -81,3 +81,8 @@
 
 * Tony Hawks Pro Skater 2X (Demo)
   * Hangs in various loops, patching them with nop won't help
+
+* Wreckless (Demo)
+  * Shows "DEMO" text in lower right and slowly "blurs in" some yellow lines from bottom and right screen border
+  * Textures uploaded fine, seems to render to 512x384
+  * Uses LAUNCH_PROGRAM which is probably why everything is broken
