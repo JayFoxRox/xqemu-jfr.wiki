@@ -83,6 +83,7 @@
   * Hangs in various loops, patching them with nop won't help
 
 * Wreckless (Demo)
+  * Title screen texture in memory but never displayed
   * Shows "DEMO" text in lower right and slowly "blurs in" some yellow lines from bottom and right screen border
   * Textures uploaded fine, seems to render to 512x384
   * Uses LAUNCH_PROGRAM which is probably why everything is broken
