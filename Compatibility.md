@@ -103,6 +103,9 @@
   * Will actually go ingame but crash after a while, rendering broken and also uses clip_x / clip_y
 
 ## Super Mario War 1.8 (?-Homebrew)
+<img src="http://jannikvogel.de/screenshots/1401660055-2.jpg" width="300px">
+<img src="http://jannikvogel.de/screenshots/1401660085-2.jpg" width="300px">
+<img src="http://jannikvogel.de/screenshots/1401660124-2.jpg" width="300px">
   * Seems to work fine if we hack around mipmapping
 
 ## Tony Hawks Pro Skater 2X (Demo)
