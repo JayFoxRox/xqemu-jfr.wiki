@@ -24,6 +24,9 @@
 * Evox-3935 (XDK-Homebrew)
   * Works, but slow and 3D effect is broken
 
+* OXM Demo Menu (Not sure which version)
+  * Hangs on loading screen
+
 # Tools
 
 * DVD2XBox (?-Homebrew)
@@ -35,9 +38,27 @@
 
 # Games
 
+* 4x4 Evo 2
+  * Shows logo
+  * Menu works but scaling problems at some point?
+  * Crashes after loading screen, pixel shader issue
+
 * AMF Bowling 2004
   * Shows splash screen and intro movies, also demo mode has shown at least once
   * Regression since somewhere around 2b47531fa40353176c9cdf316ab4e28ea6300b05 or just extremly unstable?
+
+* Conker Live and Reloaded (Demo)
+  * Black screen, font's bad and font rendering ignored?! (checked in apitrace)
+  * Doesn't seem to respond to input
+  * If nothing is pressed it will show the intro/attract movie which can be stopped using buttons
+
+* Forza (Demo)
+  * Hangs in some loop, you can fake the test and it will continue
+  * Shows Warning message with spinning clock, more DSP issues after that
+
+* Munchs Oddysee (Demo)
+  * DSP Issue: (gdb) set *(int*)($eax+0x10)=0x0
+  * Assert 0 after that, too lazy to retry
 
 * Rollercoaster Tycoon
   * Works using hack once you are stuck on a black screen:
@@ -50,8 +71,13 @@
   * Works fine, no known problems?
   * "Broken" graphics on x200t (seems to be hardware/driver issue, works fine with MESA software rendering)
 
-* Sonic Heroes *E3 Demo*
+* Sonic Heroes (E3 Demo)
   * Shows splash screen and loading screen, crashes then?
+  * Stage select sees to look fine too (Confirm on actual xbox?)
+  * Will actually go ingame but crash after a while, rendering broken and also uses clip_x / clip_y
 
 * Super Mario War 1.8 (?-Homebrew)
   * Seems to work fine if we hack around mipmapping
+
+* Tony Hawks Pro Skater 2X (Demo)
+  * Hangs in various loops, patching them with nop won't help
