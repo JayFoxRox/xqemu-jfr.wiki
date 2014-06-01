@@ -42,6 +42,9 @@
   * Not working, hangs on black screen with garbage at bottom (unsupported format maybe?)
 
 ## Engimah Video Mode Switchdisc (?-Homebrew)
+<img src="http://jannikvogel.de/screenshots/1401658619-2.jpg" width="300px">
+<img src="http://jannikvogel.de/screenshots/1401658629-2.jpg" width="300px">
+<img src="http://jannikvogel.de/screenshots/1401658624-2.jpg" width="300px">
   * Works
   * Even supports USB forwarding the Gamepad - xpad driver probably?
 
