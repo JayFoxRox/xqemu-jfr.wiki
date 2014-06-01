@@ -18,15 +18,17 @@
 * Complex_4627.bin (Hack)
   * Works?
 
-## Cromwell (Homebrew)
+## Cromwell / Linux (Homebrew)
+<img src="http://i.imgur.com/8jDl3.png" width="300px">
   * Works, but uses PIO mode on NV2A which we don't support yet, so crashes on boot
 
 # Dashboards
 
-## Microsoft Dashboards
-<img src="http://jannikvogel.de/screenshots/1401563175-2.jpg" width="300px">
+## Microsoft Dashboard
 
-  * Considered to be part of the bios for this list at the moment, see list above
+<img src="http://jannikvogel.de/screenshots/1401563175-2.jpg" width="300px">
+* Unknown version
+  * Currently broken
 
 ## Evox-3935 (XDK-Homebrew)
   * Works, but slow and 3D effect is broken
@@ -57,7 +59,9 @@
   * Regression since somewhere around 2b47531fa40353176c9cdf316ab4e28ea6300b05 or just extremly unstable?
 
 ## Conker Live and Reloaded (Demo)
-  * Black screen, font's bad and font rendering ignored?! (checked in apitrace)
+<img src="http://jannikvogel.de/screenshots/1401657805-2.jpg" width="300px">
+  * DSP hang, but after skipping that:
+  * Black screen (lots of INLINE_ARRAY), font's bad and font rendering ignored?! (checked in apitrace)
   * Doesn't seem to respond to input
   * If nothing is pressed it will show the intro/attract movie which can be stopped using buttons
 
@@ -75,6 +79,7 @@
   * Assert 0 after that, too lazy to retry
 
 ## Rollercoaster Tycoon
+<img src="http://i.imgur.com/v9Jh9Zu.png" width="200px">
   * Works using hack once you are stuck on a black screen:
     * 0x39e2cb compares a value at 0x83bf4810 to zero and it's 3 in our case.
     * `set *(int*)$ebx = 0` get's the job done.
@@ -82,6 +87,8 @@
   * Crashes on splash screen > 99% of all times but sometimes goes to menu or demo mode [not sure]
 
 ## Smashing Drive
+<img src="http://i.imgur.com/WI8pQCt.png" width="200px">
+<img src="http://i.imgur.com/rBMey0J.png" width="200px">
   * Works fine, no known problems?
   * "Broken" graphics on x200t (seems to be hardware/driver issue, works fine with MESA software rendering)
 
