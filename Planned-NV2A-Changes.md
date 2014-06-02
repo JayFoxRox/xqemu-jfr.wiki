@@ -2,8 +2,6 @@
 
 * Use conversion functions for vertex attributes and pixel formats using callbacks
 * Comments in the pixel shader generator
-* Remove model export from emulator or at least to a seperate file
-* Move transform feedback elsewhere?
 * Remove KelvinState
   * Use PGRAPH registers instead of new variables
 * Move registers and methods to a new file
