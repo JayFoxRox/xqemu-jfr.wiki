@@ -1,15 +1,17 @@
 # Current work (now)
 
-* Vertex Shaders
-* Getting Dolphin sample to work
-
+* Caching for textures
+* Lauchable transform programs / stateshaders
 
 # Planned work (soon)
 
 * See "Planned NV2A Changes"
 * Bootloader emulation
-* Stencil func
 * Virtual FATX filesystem
+
+# Planned work
+
+* Add https://github.com/aras-p/glsl-optimizer
 * Renderstates and texture coord generation
 
 # Areas of interest in this fork (JayFoxRox/xqemu)
