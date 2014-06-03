@@ -1,7 +1,13 @@
 # Current work (now)
 
-* Caching for textures
-* Lauchable transform programs / stateshaders
+* Caching for textures and vertex buffers
+* 4x4 Evo 2
+  * Find bad draw calls
+* Wreckless
+  * Lauchable transform programs / stateshaders
+  * Motion blur
+  * Focus blur
+  * Fog
 
 # Planned work (soon)
 
