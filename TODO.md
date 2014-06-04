@@ -1,5 +1,6 @@
 # Current work (now)
 
+* IGP Profiler (to show amount of uploaded texture data, shader compilations, mesh data, uniform uploads, ...)
 * Caching for textures and vertex buffers
 * 4x4 Evo 2
   * Find bad draw calls
