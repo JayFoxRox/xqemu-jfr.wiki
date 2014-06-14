@@ -1,5 +1,10 @@
 # Current work (now)
 
+* Puller thread should stay alive
+* Improve glReadPixels or glo_readpixels
+* Intel oddities:
+  * Figure out if intel sucks at surfaces without zeta
+  * Figure out if mapping a surface twice is bad
 * IGP Profiler (to show amount of uploaded texture data, shader compilations, mesh data, uniform uploads, ...)
 * Caching for textures
 * Cubemaps
