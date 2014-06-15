@@ -1,5 +1,7 @@
 # Current work (now)
 
+* Create dump functions for caches
+* Find issue with ALWAYS_DOWNLOAD_PIXELS + pg->dirty.framebuffer
 * Puller thread should stay alive
 * Improve glReadPixels or glo_readpixels
 * Intel oddities:
