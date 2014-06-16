@@ -1,6 +1,6 @@
 # Current work (now)
 
-* Figure out why pixel buffers without swizzle are created first, then replace by non-swizzled and vice versa
+* ~~Figure out why pixel buffers without swizzle are created first, then replace by non-swizzled and vice versa~~ Maybe add support to clear swizzled surfaces in unswizzled buffers and vice versa (Log bandwidth use first and check if it's worth it)
 * Create dump functions for caches
 * Solve issue with pg->dirty.framebuffer not updating if the content changed
 * Puller thread should stay alive
