@@ -1,5 +1,6 @@
 # Current work (now)
 
+* Figure out why pixel buffers without swizzle are created first, then replace by non-swizzled and vice versa
 * Create dump functions for caches
 * Solve issue with pg->dirty.framebuffer not updating if the content changed
 * Puller thread should stay alive
