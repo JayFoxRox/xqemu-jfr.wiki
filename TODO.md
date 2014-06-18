@@ -1,15 +1,14 @@
 # Current work (now)
 
+* Work on KeQueryPerformanceCounter() (PM Timer [frequency in QEMU is wrong! acpi.h says 3579545, but needs 3375000]), rdtsc (duh..), DirectSoundGetSampleTime() (AC97 timer?) and GetTickCount() (8259 interrupts)
 * ~~Figure out why pixel buffers without swizzle are created first, then replace by non-swizzled and vice versa~~ Maybe add support to clear swizzled surfaces in unswizzled buffers and vice versa (Log bandwidth use first and check if it's worth it)
 * Create dump functions for caches
-* Solve issue with pg->dirty.framebuffer not updating if the content changed
 * Puller thread should stay alive
 * Intel oddities:
   * Figure out if intel sucks at surfaces without zeta
   * Figure out if mapping a surface twice (UNPACK + PACK at the same time) is bad
 * IGP Profiler (to show amount of uploaded texture data, shader compilations, mesh data, uniform uploads, ...)
 * Caching for textures
-* Cubemaps
 * 4x4 Evo 2
   * Find bad draw calls
 * Wreckless
