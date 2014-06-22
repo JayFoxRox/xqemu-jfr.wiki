@@ -1,9 +1,12 @@
 # Current work (now)
 
-* Work on KeQueryPerformanceCounter() (PM Timer [frequency in QEMU is wrong! acpi.h says 3579545, but needs 3375000]), rdtsc (duh..), DirectSoundGetSampleTime() (AC97 timer?) and GetTickCount() (8259 interrupts)
+* Timing:
+  * KeQueryPerformanceCounter(PM_TIMER)
+  * rdtsc (duh..)
+  * DirectSoundGetSampleTime() (AC97 timer?)
+  * and GetTickCount() (8259 interrupts / PIT)
 * ~~Figure out why pixel buffers without swizzle are created first, then replace by non-swizzled and vice versa~~ Maybe add support to clear swizzled surfaces in unswizzled buffers and vice versa (Log bandwidth use first and check if it's worth it)
 * Create dump functions for caches
-* Puller thread should stay alive
 * Intel oddities:
   * Figure out if intel sucks at surfaces without zeta
   * Figure out if mapping a surface twice (UNPACK + PACK at the same time) is bad
