@@ -8,7 +8,7 @@ Possible cli:
 
 * 10 Gigabyte harddrive
 * Disk Config Sector to tmp image
-* This would use the path "<app>/xbox/c/" for the C: drive
+* This would use the path `<app>/xbox/c/` for the C: drive
 * This would use the path "<app>/xbox/e/" for the E: drive
 * F: to tmp image
 * X: to tmp image
