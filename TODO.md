@@ -1,5 +1,6 @@
 # Current work (now)
 
+* Virtual FATX filesystem
 * Timing:
   * KeQueryPerformanceCounter(PM_TIMER)
   * rdtsc (duh..)
@@ -25,7 +26,6 @@
 * Caching for index- and vertex buffers
 * See "Planned NV2A Changes"
 * Bootloader emulation
-* Virtual FATX filesystem
 
 # Planned work
 
