@@ -81,8 +81,8 @@ The standard way to create a virtual FATX partition is through Xbox-HDD which is
 
 # Usage examples
 
-Both drivers can be used using the protocol syntax: `-drive driver=vfatx,\<options\>`
-Alternatively the short syntax can be used: `-hda fatx:\<dir\>,\<options\>`
+Both drivers can be used using the protocol syntax: `-drive driver=vfatx,<options>`
+Alternatively the short syntax can be used: `-hda fatx:<dir>,<options>`
 
 **virtual Xbox Harddisk in virtual Xbox**
 
