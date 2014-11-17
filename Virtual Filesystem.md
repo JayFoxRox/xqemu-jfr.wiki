@@ -81,13 +81,15 @@ The standard way to create a virtual FATX partition is through Xbox-HDD which is
 
 # Usage examples
 
-Both drivers can be used using the protocol syntax: -drive driver=vfatx,\<options\>
-Alternatively the short syntax can be used: -hda fatx:\<dir\>,\<options\>
+Both drivers can be used using the protocol syntax: `-drive driver=vfatx,\<options\>`
+Alternatively the short syntax can be used: `-hda fatx:\<dir\>,\<options\>`
 
 **virtual Xbox Harddisk in virtual Xbox**
+
 `qemu-system-xbox ... -drive driver=xbox-hdd,dir=<path>,index=0,media=disk,locked=on`
 
 **Creating an Xbox Memory-Unit (MU) Image**
+
 All Memory-Units have a forced sector size of 4KiB, even if the hardware reports something else:
 
 `qemu-img convert fatx:<path>,size=<size>,sector_size=4096`
