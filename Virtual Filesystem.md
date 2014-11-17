@@ -35,8 +35,11 @@ The standard way to create a virtual FATX partition is through Xbox-HDD which is
 ### Options
 
 * size: "Virtual disk size"
+FIXME
 * dir: "Directory to use as root"
+FIXME
 * dca: "Path for the disk config area"
+FIXME
 * x: "Path for partition X"
 * y: "Path for partition Y"
 * z: "Path for partition Z"
@@ -44,14 +47,19 @@ The standard way to create a virtual FATX partition is through Xbox-HDD which is
 * e: "Path for partition E"
 * f: "Path for partition F"
 * g: "Path for partition G"
+FIXME
 
 # Usage examples
 
 Both drivers can be used using the protocol syntax: -drive driver=vfatx,<options>
 Alternatively the short syntax can be used: -hda fatx:<dir>,<options>
 
-**Creating an Xbox Memory-Unit (MU)**
-FIXME
+**virtual Xbox Harddisk in virtual Xbox**
+`qemu-system-xbox ... -drive driver=xbox-hdd,dir=<path>,index=0,media=disk,locked=on`
 
-**Creating an image**
-FIXME
+**Creating an Xbox Memory-Unit (MU) Image**
+All Memory-Units have a forced sector size of 4KiB, even if the hardware reports something else:
+`qemu-img convert fatx:<path>,size=<size>,sector_size=4096`
+
+You can additionally specify a `volume_name` or `volume_id` to describe your partition.
+Make sure that the size is the same as your Memory-Unit reports. FATX depends on the partition size being correct. The xbox will also ignore any GPT/MBR so you can only have one huge partition on MUs.
