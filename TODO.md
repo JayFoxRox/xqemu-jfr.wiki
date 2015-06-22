@@ -1,6 +1,6 @@
 # Current work (now)
 
-* Virtual FATX filesystem
+* DVD-X2 emulation
 * Timing:
   * KeQueryPerformanceCounter(PM_TIMER)
   * rdtsc (duh..)
@@ -54,7 +54,9 @@
 * System Management Controller
 * Bootloader emulation
 
+## Completed work
 
+* Virtual FATX filesystem
 
 
 ## Things *not* being worked on:
