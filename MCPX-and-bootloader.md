@@ -28,7 +28,7 @@ So if xbox owners want to use xqemu they should first create a private dump of t
 
 > I don't know the difference between "MCP X2" and "MCPX X2". Maybe "MCPX X2" actually has a 512-byte boot ROM for debug kits? 
 
-(http://www.assemblergames.com/forums/showthread.php?41069-What-is-the-diference-between-the-MCPX-chips-BIG-Images-!&p=608854&viewfull=1#post608854)
+(https://www.assemblergames.com/threads/what-is-the-diference-between-the-mcpx-chips-big-images.41069/#post-608854)
 
 Versions:
 
