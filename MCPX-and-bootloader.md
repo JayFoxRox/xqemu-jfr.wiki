@@ -52,7 +52,7 @@ So if Microsoft wanted it they could also have an X2, Revision C3. Even though t
   * B1 = Some debug kits?
     * X-Code "read" above `if (address>0xFF000000) { read(address); }` [Only this specific revision?]
   * B2 = Retail 1.0?
-    * [Original Xbox v1.0 B2 revision MPCX](http://www.eurasia.nu/images/submitted/xbox_1.0_mcpx_pinout.jpg)
+    * [Original Xbox v1.0 MCPX X3 revision B2](http://www.eurasia.nu/images/submitted/xbox_1.0_mcpx_pinout.jpg)
     * Offline: http://pictures2.xbox-scene.com/versions/v1.0/top2.jpg
     * Normal X-Code "read" behaviour: `read(address & 0x00FFFFFF)`
   * C3 = Debug+Retail 1.1?
