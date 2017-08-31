@@ -58,7 +58,7 @@ So if Microsoft wanted it they could also have an X2, Revision C3. Even though t
     * Includes TEA?
     * MCPX IO base register moved to 0:1:0:0x84, used to be bus 0:1:0:0x10 in all other revisions
   * D1 = Retail 1.3-1.4? Chihiro (type 3)?
-    * (https://web.archive.org/web/20141105104446/http://pictures2.xbox-scene.com/versions/v1.1/lpc1.jpg http://pictures2.xbox-scene.com/versions/v1.1/lpc1.jpg) Wayback Machine archived copy.
+    * [https://web.archive.org/web/20141105104446/http://pictures2.xbox-scene.com/versions/v1.1/lpc1.jpg](https://web.archive.org/web/20141105104446/http://pictures2.xbox-scene.com/versions/v1.1/lpc1.jpg) link to Wayback Machine archived copy.
     * https://www.assemblergames.com/threads/type-3-pictures.50106/
     * USB ASRC enabled in bootloader for this rev. and up
   * D3 = Retail 1.6?
